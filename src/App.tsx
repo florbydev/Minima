@@ -7,7 +7,6 @@ import { FocusScreen } from "./features/session/FocusScreen";
 import { SessionEndScreen } from "./features/session/SessionEndScreen";
 import { HistoryScreen } from "./features/history/HistoryScreen";
 import { SettingsScreen } from "./features/settings/SettingsScreen";
-import { Button } from "./ui/Button";
 import { RouteTransitionLayer } from "./RouteTransitionLayer";
 import Logo from "./svgs/Logo";
 
@@ -70,12 +69,6 @@ const App = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [secondsRemaining, route, active]);
 
-  const goSetup = async () => {
-    const s = await db.settings.get("settings");
-    const defaultPreset = s?.defaultPresetMinutes ?? 25;
-    setChoice(defaultPreset === 10 ? "10" : "25");
-    setRoute("setup");
-  };
 
   const beginSession = () => {
     const now = Date.now();
